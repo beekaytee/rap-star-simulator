@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rap Star Simulator</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #0f0f0f, #1c1c1c);
+      color: white;
+    }
+    h1 {
+      color: gold;
+    }
+    .box {
+      border: 1px solid #444;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      background: #222;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 14px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: gold;
+      color: black;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎤 Rap Star Simulator</h1>
+
+<div class="box">
+  <p>🔥 Fans: <span id="fans">0</span></p>
+  <p>💰 Money: $<span id="money">0</span></p>
+  <p>📱 Followers: <span id="followers">0</span></p>
+  <p>⭐ Level: <span id="level">1</span></p>
+</div>
+
+<div class="box">
+  <h3>🎵 Music Career</h3>
+  <button onclick="dropSong()">Drop Song</button>
+  <button onclick="releaseAlbum()">Release Album ($200)</button>
+</div>
+
+<div class="box">
+  <h3>📱 Fame</h3>
+  <button onclick="postOnline()">Post on Social Media</button>
+</div>
+
+<div class="box">
+  <h3>🎤 Performances</h3>
+  <button onclick="concert()">Do Concert ($150)</button>
+</div>
+
+<div class="box">
+  <h3>📝 Career Moves</h3>
+  <button onclick="signDeal()">Sign Record Deal (10k fans)</button>
+  <button onclick="upgrade()">Upgrade Studio ($100)</button>
+</div>
+
+<div class="box">
+  <h3>😈 Drama</h3>
+  <button onclick="dissRival()">Diss Rival</button>
+</div>
+
+<script>
+let fans = 0;
+let money = 0;
+let followers = 0;
+let level = 1;
+let signed = false;
+
+function updateUI() {
+  document.getElementById("fans").innerText = fans;
+  document.getElementById("money").innerText = money;
+  document.getElementById("followers").innerText = followers;
+  document.getElementById("level").innerText = level;
+}
+
+// 🎵 Drop Song
+function dropSong() {
+  let gain = Math.floor(Math.random() * 100) + (level * 20);
+  fans += gain;
+  followers += Math.floor(gain / 2);
+  money += Math.floor(gain / 3);
+  alert("🔥 Song dropped! +" + gain + " fans");
+  updateUI();
+}
+
+// 💿 Album
+function releaseAlbum() {
+  if (money >= 200) {
+    money -= 200;
+    let gain = Math.floor(Math.random() * 500) + 200;
+    fans += gain;
+    followers += gain;
+    money += gain;
+    alert("💿 Album went crazy! +" + gain + " fans");
+  } else {
+    alert("❌ Not enough money!");
+  }
+  updateUI();
+}
+
+// 📱 Social Media
+function postOnline() {
+  let gain = Math.floor(Math.random() * 200);
+  followers += gain;
+  fans += Math.floor(gain / 2);
+  alert("📱 Viral post! +" + gain + " followers");
+  updateUI();
+}
+
+// 🎤 Concert
+function concert() {
+  if (money >= 150) {
+    money -= 150;
+    let gain = Math.floor(Math.random() * 400);
+    money += gain;
+    fans += gain;
+    alert("🎤 Concert success! Earned $" + gain);
+  } else {
+    alert("❌ You need money to host a concert!");
+  }
+  updateUI();
+}
+
+// 📝 Record Deal
+function signDeal() {
+  if (fans >= 10000 && !signed) {
+    signed = true;
+    money += 5000;
+    alert("📝 You signed a record deal! +$5000");
+  } else if (signed) {
+    alert("✅ Already signed!");
+  } else {
+    alert("❌ You need 10,000 fans!");
+  }
+  updateUI();
+}
+
+// 🚀 Upgrade
+function upgrade() {
+  if (money >= 100) {
+    money -= 100;
+    level++;
+    alert("🚀 Studio upgraded! Level " + level);
+  } else {
+    alert("❌ Not enough money!");
+  }
+  updateUI();
+}
+
+// 😈 Diss Rival
+function dissRival() {
+  let outcome = Math.random();
+  if (outcome > 0.5) {
+    let gain = 300;
+    fans += gain;
+    alert("🔥 Diss went viral! +" + gain + " fans");
+  } else {
+    let loss = 200;
+    fans -= loss;
+    alert("❌ Backfired! -" + loss + " fans");
+  }
+  updateUI();
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
